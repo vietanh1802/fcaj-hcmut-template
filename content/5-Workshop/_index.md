@@ -1,32 +1,34 @@
 ---
-title: "Workshop"
-date: 2024-01-01
+title: "AWS CloudHop RAG Deployment Workshop"
+date: 2026-07-31
 weight: 5
 chapter: false
 pre: " <b> 5. </b> "
-includeInReport: false
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# Secure Hybrid Access to S3 using VPC Endpoints
+## Overview
 
-#### Overview
+A language model can generate fluent answers, but its response is limited by the knowledge available to the model itself. **Retrieval-Augmented Generation (RAG)** addresses this by retrieving relevant information from an external knowledge source before generating the answer. Instead of relying only on what the model already knows, the system can ground its response in evidence retrieved for the current question.
 
-**AWS PrivateLink** provides private connectivity to AWS services from VPCs and your on-premises networks, without exposing your traffic to the Public Internet.
+This becomes more challenging when the answer depends on information spread across several documents. One source may identify an important entity, while another contains the fact needed to complete the answer. **AWS CloudHop RAG** was built for this type of multi-hop question answering, where the system must retrieve complementary evidence, connect it across multiple steps, and use the resulting context to generate a grounded answer.
 
-In this lab, you will learn how to create, configure, and test VPC endpoints that enable your workloads to reach AWS services without traversing the Public Internet.
+The project combines **hybrid retrieval, multi-hop evidence processing, and LLM-based generation** in a complete AWS deployment. Amazon S3 stores the processed corpus and retrieval artifacts, Amazon S3 Vectors supports dense semantic search, Amazon EC2 runs the FastAPI RAG backend, Amazon API Gateway exposes the application through HTTPS, and AWS Amplify delivers the frontend.
 
-You will create two types of endpoints to access Amazon S3: a Gateway VPC endpoint, and an Interface VPC endpoint. These two types of VPC endpoints offer different benefits depending on if you are accessing Amazon S3 from the cloud or your on-premises location
-+ **Gateway** - Create a gateway endpoint to send traffic to Amazon S3 or DynamoDB using private IP addresses.You route traffic from your VPC to the gateway endpoint using route tables.
-+ **Interface** - Create an interface endpoint to send traffic to endpoint services that use a Network Load Balancer to distribute traffic. Traffic destined for the endpoint service is resolved using DNS.
+The workshop follows this system from retrieval artifact preparation to cloud deployment, testing, evaluation, operation, and cleanup. Rather than treating the RAG pipeline and AWS infrastructure as separate parts, the following sections show how they work together as one end-to-end application.
 
-#### Content
+## Workshop Content
 
-1. [Workshop overview](5.1-Workshop-overview)
-2. [Prerequiste](5.2-Prerequiste/)
-3. [Access S3 from VPC](5.3-S3-vpc/)
-4. [Access S3 from On-premises](5.4-S3-onprem/)
-5. [VPC Endpoint Policies (Bonus)](5.5-Policy/)
-6. [Clean up](5.6-Cleanup/)
+1. [Workshop Overview](5.1-Workshop-Overview/)
+2. [Prerequisites](5.2-Prerequisites/)
+3. [Architecture](5.3-Architecture/)
+4. [Offline Artifact Build](5.4-Offline-Artifact-Build/)
+5. [Amazon S3 Storage](5.5-S3-Storage/)
+6. [Amazon S3 Vectors](5.6-S3-Vectors/)
+7. [Amazon EC2 Backend Deployment](5.7-EC2-Backend/)
+8. [Amazon API Gateway](5.8-API-Gateway/)
+9. [AWS Amplify Frontend](5.9-Amplify-Frontend/)
+10. [Testing and Validation](5.10-Testing-Validation/)
+11. [Evaluation](5.11-Evaluation/)
+12. [Operations and Troubleshooting](5.12-Operations-Monitoring/)
+13. [Security and Cost Considerations](5.13-Security-Cost/)
+14. [Cleanup](5.14-Cleanup/)
