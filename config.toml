@@ -1,6 +1,6 @@
-baseURL = "https://fcaj.namanhishere.com"
+baseURL = "https://vietanh1802.github.io/fcaj-hcmut-template/"
 relativeURLs = false
-canonifyURLs = false
+canonifyURLs = true
 defaultContentLanguage = "en"
 
 # Change the default theme to be use when building the site with Hugo
